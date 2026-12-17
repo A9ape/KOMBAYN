@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KOMBAYN.NET</title>
+<meta name="claude:search" content="Личный портал KOMBAYN.NET в жёлто-чёрном мультяшном стиле: кассетный плеер, общий чат, библиотека фильмов, личный кабинет и хранилище файлов. Есть кнопка переключения тем.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf6e0;--panel:#fffdf5;--accent:#ffd23f;--ink:#141414;--card:#fff;--muted:#eeeae0;--hot:#f4554a;--line:3px solid var(--ink);--shadow:4px 5px 0 var(--ink);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.35 Roboto,Arial,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--card);border:var(--line);border-radius:10px;box-shadow:2px 3px 0 var(--ink);padding:7px 12px;font-weight:700}
+button:active{transform:translate(2px,2px);box-shadow:none}
+:focus-visible{outline:3px dashed var(--hot);outline-offset:2px}
+.app{max-width:860px;margin:24px auto;background:var(--panel);border:var(--line);border-radius:18px;overflow:hidden}
+header{display:flex;align-items:center;gap:10px;background:var(--accent);border-bottom:var(--line);padding:10px 16px}
+h1{font-size:23px;font-weight:900;margin:0 auto 0 0}
+.icon{width:38px;height:38px;padding:0;font-size:19px}
+.bare{background:none;border:0;box-shadow:none}
+main{display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:18px;padding:30px 16px 18px}
+section{background:var(--card);border:var(--line);border-radius:14px;box-shadow:var(--shadow);min-width:0}
+h2{display:flex;justify-content:space-between;align-items:center;margin:0;padding:9px 14px;font-size:16px;background:var(--accent);border-bottom:var(--line);border-radius:11px 11px 0 0}
+.me{background:var(--accent);text-align:center;padding:20px 10px;position:relative}
+.ava{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:#9fc9e8;font-weight:900;flex:none}
+.me{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:16px 8px}
+.big{display:block;width:128px;height:128px;flex:none}
+.me h3{margin:auto 0 0;padding-top:10px;font-size:21px;font-weight:900;line-height:1.2}
+.top{position:absolute;right:-14px;top:-18px;width:80px;height:80px;overflow:visible}
+.acts{display:flex;gap:8px;justify-content:center;width:100%;margin:15px 0 0}
+.acts button{display:flex;align-items:center;gap:4px;padding:4px 8px;font-size:12px;white-space:nowrap;background:var(--bg);border-width:2px;border-radius:8px}
+.acts svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;gap:8px;justify-content:center;align-items:center}
+.player{--pi:var(--player-ink,#000);--py:var(--tape-label,#ffd43b);background:var(--player-bg,#fff);border:3px solid var(--pi);border-radius:18px;box-shadow:5px 6px 0 var(--pi);padding:16px 14px 12px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.player .tape{display:block;width:100%;padding:0;border:0;background:none;box-shadow:none;border-radius:8px}
+.tape svg{display:block;width:100%;height:auto}
+.reel{animation:spin 3s linear infinite;animation-play-state:paused;transform-box:fill-box;transform-origin:center}
+.playing .reel{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.reel{animation:none}}
+.time{display:flex;align-items:center;gap:8px;font-size:12px;color:#555;font-variant-numeric:tabular-nums;white-space:nowrap}
+#seek{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:10px;margin:5px 0;padding:0;border:2px solid var(--pi);border-radius:9px;background:linear-gradient(90deg,var(--py) var(--p,0%),#d6d6d6 0)}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--py);border:3px solid var(--pi);cursor:pointer}
+#seek::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--py);border:3px solid var(--pi);cursor:pointer}
+#seek::-moz-range-track{background:none}
+.ctl{display:flex;justify-content:space-between;align-items:center}
+.ctl button{border:0;box-shadow:none;background:none;padding:4px;color:var(--pi);position:relative;line-height:0}
+.ctl svg{width:28px;height:28px;fill:currentColor}
+.ctl .line{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ctl #play svg{width:40px;height:40px}
+.ctl [aria-pressed=true]::after{content:'';position:absolute;left:50%;bottom:-4px;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:var(--py);border:1px solid var(--pi)}
+#play .i-pause,.playing #play .i-play{display:none}
+.playing #play .i-pause{display:inline}
+.chat{grid-column:3;grid-row:1/3;display:flex;flex-direction:column;min-height:460px}
+#msgs{flex:1;overflow:auto;padding:10px;height:0}
+.msg{display:flex;gap:8px;margin-bottom:12px;align-items:flex-start}
+.msg p{margin:0;border:2px solid var(--ink);border-radius:12px;box-shadow:2px 3px 0 var(--ink);padding:7px 10px;background:var(--muted);overflow-wrap:anywhere;min-width:0}
+.msg.mine{flex-direction:row-reverse}.mine p{background:var(--accent)}
+form.send{display:flex;gap:6px;padding:8px;border-top:var(--line)}
+input[type=text]{flex:1;min-width:0;border:2px solid var(--ink);border-radius:8px;padding:8px;background:var(--card)}
+.films{grid-column:1/3}
+.posters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:14px}
+.poster{aspect-ratio:2/3;display:flex;align-items:flex-end;justify-content:center;padding:8px 2px;color:#fff;font-size:13px;overflow:hidden;background:linear-gradient(160deg,var(--a),#151a22 75%)}
+.bottom{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.stat{border:2px solid #bbb;border-radius:10px;padding:8px 10px}
+.stat b{display:block}
+.folders{grid-template-columns:repeat(4,1fr)}
+.folders button{border:2px solid #bbb;box-shadow:none;padding:8px 2px;font-weight:400;font-size:12px}
+.folders span{display:block;font-size:26px}
+dialog{border:var(--line);border-radius:14px;box-shadow:var(--shadow);background:var(--card);color:var(--ink);width:min(380px,92vw)}
+#toast{position:fixed;left:50%;bottom:0;transform:translateX(-50%);margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;white-space:nowrap}
+#toast:empty{display:none}
+@media(max-width:720px){.app{margin:8px}main{grid-template-columns:1fr}.chat,.films,.bottom{grid-column:auto;grid-row:auto}.bottom{grid-template-columns:1fr}.posters{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<button class="icon" id="themeBtn" title="Сменить тему" aria-label="Сменить тему">🎨</button>
+<h1>KOMBAYN.NET</h1>
+<button class="icon bare" data-info="Новых уведомлений нет" aria-label="Уведомления">🔔</button>
+<button class="icon bare" data-info="Плеер играет ваши файлы: нажмите на кассету" aria-label="Помощь">❔</button>
+<span class="ava">К</span>
+</header>
+<main>
+<section class="me"><svg class="top" style="transform: translate(5px, -5px);" viewBox="0 0 105 112" role="img" aria-label="ТОП 1">
+  <!-- Сама звезда -->
+  <polygon points="52,6 57.6,14.8 64.9,7.6 67.9,17.5 76.9,12.5 77.3,22.9 87.3,20.4 85.1,30.5 95.4,30.9 90.6,40 100.5,43 93.4,50.5 102,56 93.4,61.5 100.5,69 90.6,72 95.4,81.1 85.1,81.5 87.3,91.6 77.3,89.1 76.9,99.5 67.9,94.5 64.9,104.4 57.6,97.2 52,106 46.4,97.2 39.1,104.4 36.1,94.5 27.1,99.5 26.7,89.1 16.7,91.6 18.9,81.5 8.6,81.1 13.4,72 3.5,69 10.6,61.5 2,56 10.6,50.5 3.5,43 13.4,40 8.6,30.9 18.9,30.5 16.7,20.4 26.7,22.9 27.1,12.5 36.1,17.5 39.1,7.6 46.4,14.8" fill="#E85D4E" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+  
+  <!-- Текст -->
+  <text x="52" y="63" text-anchor="middle" fill="#fff" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="900" letter-spacing="0.5">ТОП 1</text>
+</svg>
+<svg class="big" viewBox="0 0 100 100" role="img" aria-label="Аватар" stroke="#000" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><clipPath id="avaClip"><circle cx="50" cy="50" r="48"/></clipPath><circle cx="50" cy="50" r="48" fill="#F8D59C" stroke="none"/><g clip-path="url(#avaClip)"><path fill="#3f7db8" d="M12 100C14 80 26 76 39 70H61C74 76 86 80 88 100Z"/><path fill="#f5bd91" d="M40 58V72Q50 82 60 72V58"/><g fill="#f5bd91"><circle cx="29" cy="45" r="5"/><circle cx="71" cy="45" r="5"/><path d="M30 34Q30 24 50 24T70 34V46C70 58 60 68 50 68S30 58 30 46Z"/></g><path fill="#7a4a2b" d="M30 43C24 26 34 15 48 16C58 11 73 18 73 28Q74 35 70 43L67 32Q56 34 49 27Q43 34 33 33Z"/><g fill="#000" stroke="none"><circle cx="41" cy="43" r="2.4"/><circle cx="59" cy="43" r="2.4"/></g><path fill="none" d="M37 37q4-2 8 0M55 37q4-2 8 0M50 44l-2 8h4M43 58q7 5 14 0"/></g><circle cx="50" cy="50" r="48" fill="none" stroke-width="2.8"/></svg>
+<h3>Колян Смд</h3><div>Админ / Web Dev</div><div class="acts"><button data-open="Профиль"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-10 16-10 16 0z"/></svg>Профиль</button><button data-open="Настройки"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l.5 3 2 1 2.800-1 2 3.500-2.300 2v3l2.300 2-2 3.500-2.800-1-2 1-.5 3h-4l-.5-3-2-1-2.800 1-2-3.500 2.300-2v-3l-2.300-2 2-3.500 2.800 1 2-1z"/></svg>Настройки</button></div></section>
+<section class="player" id="player">
+<button class="tape" id="load" title="Загрузить свою музыку" aria-label="Кассета: загрузить свою музыку"><svg viewBox="100 122 790 492" stroke="#000" stroke-width="7" stroke-linejoin="round">
+<g fill="#2c2c2c"><rect x="105" y="437" width="30" height="128" rx="10"/><rect x="855" y="437" width="30" height="128" rx="10"/><rect x="117" y="129" width="751" height="477" rx="22"/></g>
+<path fill="#ffd43b" style="fill:var(--py)" d="M182 173H808L830 196V456Q830 470 816 470H174Q160 470 160 456V196Z"/>
+<rect x="185" y="192" width="620" height="70" rx="9" fill="#fff" stroke="none"/>
+<path d="M205 214H783M205 241H783" stroke="#a89f80" stroke-width="4"/>
+<text id="track" x="495" y="236" text-anchor="middle" font-size="28" font-weight="700" stroke="#fff" stroke-width="8" paint-order="stroke" fill="#000"></text>
+<rect x="259" y="280" width="473" height="134" rx="65" fill="#3d3d3d"/>
+<rect x="408" y="302" width="174" height="89" fill="#eaddd0"/>
+<path fill="#5a3d30" stroke-width="4" d="M408 302H475Q500 347 475 391H408ZM582 302H545Q520 347 545 391H582Z"/>
+<g transform="translate(328 348)"><circle r="44" fill="#fff8dc"/><g class="reel" stroke="none"><circle r="33" fill="#111"/><circle r="28" fill="none" stroke="#fff8dc" stroke-width="11" stroke-dasharray="8 21.32"/></g></g>
+<g transform="translate(662 348)"><circle r="44" fill="#fff8dc"/><g class="reel" stroke="none"><circle r="33" fill="#111"/><circle r="28" fill="none" stroke="#fff8dc" stroke-width="11" stroke-dasharray="8 21.32"/></g></g>
+<path fill="#3d3d3d" d="M232 604L262 489H728L758 604Z"/>
+<g fill="#e8e8e8"><circle cx="313" cy="575" r="15"/><circle cx="678" cy="575" r="15"/></g>
+<g fill="#111"><rect x="369" y="548" width="32" height="30" rx="6"/><rect x="589" y="548" width="32" height="30" rx="6"/></g>
+<g fill="#999" stroke-width="5"><circle cx="147" cy="158" r="14"/><circle cx="845" cy="158" r="14"/><circle cx="147" cy="576" r="14"/><circle cx="845" cy="576" r="14"/><circle cx="495" cy="528" r="15"/></g>
+<path stroke-width="4" d="M140 158h14M147 151v14M838 158h14M845 151v14M140 576h14M147 569v14M838 576h14M845 569v14M489 528h12"/></svg></button>
+<div class="time"><span id="cur"></span><input type="range" id="seek" value="0" max="100" step="0.1" aria-label="Перемотка"><span id="dur"></span></div>
+<div class="ctl"><button id="shuf" aria-label="Перемешать" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="line" d="M3 7h3c5 0 7 10 12 10h3M3 17h3c2 0 3-1.5 4-3M14 10c1-1.5 2-3 4-3h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button><button id="prev" aria-label="Предыдущий трек"><svg viewBox="0 0 24 24"><path d="M4 4h3.5v16H4zM20 4v16L8 12z"/></svg></button><button id="play" aria-label="Играть или пауза"><svg class="i-pause" viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></button><button id="next" aria-label="Следующий трек"><svg viewBox="0 0 24 24"><path d="M16.500 4H20v16h-3.500zM4 4v16l12-8z"/></svg></button><button id="rep" aria-label="Повторять трек" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="line" d="M4 12V9a2 2 0 012-2h14M17 4l3 3-3 3M20 12v3a2 2 0 01-2 2H4M7 14l-3 3 3 3"/></svg></button></div>
+<input type="file" id="files" accept="audio/*" multiple hidden>
+</section>
+<section class="chat"><h2>💬 Общий чат</h2><div id="msgs" aria-live="polite"></div><form class="send" id="send"><input type="text" id="text" placeholder="Напишите сообщение…" aria-label="Сообщение" maxlength="500"><button aria-label="Отправить">➜</button></form></section>
+<section class="films"><h2>🎬 Библиотека фильмов <button class="bare" data-open="Все фильмы">Все</button></h2><div class="posters" id="posters"></div></section>
+<div class="bottom">
+<section><h2>📊 Личный кабинет</h2><div class="grid"><div class="stat"><b>Статус</b>Онлайн</div><div class="stat"><b>Подписка</b>VIP</div><div class="stat"><b>Музыка</b><span id="nMusic"></span></div><div class="stat"><b>Файлы</b>34 ГБ</div></div></section>
+<section><h2>📂 Хранилище файлов</h2><div class="grid folders" id="folders"></div></section>
+</div>
+</main>
+</div>
+<dialog id="dlg"><h3 id="dTitle"></h3><div id="dBody"></div><form method="dialog"><p><button>Закрыть</button></p></form></dialog>
+<div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('kb_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('kb_'+k,JSON.stringify(v))}catch{}}};
+function toast(t){$('toast').textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').textContent='',2500)}
+
+/* ===== СИСТЕМА ТЕМ =====
+   Новая тема добавляется одним вызовом, кнопка подхватит её сама:
+   Theme.register('dark',{name:'Тёмная',scheme:'dark',
+     vars:{bg:'#111',panel:'#1b1b1b',card:'#222',ink:'#eee',accent:'#7c5cff',muted:'#333'},
+     css:'.poster{filter:brightness(.9)}'});
+*/
+const Theme={
+  list:{},current:null,used:[],
+  register(id,t){this.list[id]=t;if(store.get('theme')===id)this.apply(id)},
+  apply(id){
+    const t=this.list[id];if(!t)return;
+    const root=document.documentElement;
+    this.used.forEach(v=>root.style.removeProperty(v));
+    this.used=Object.entries(t.vars||{}).map(([k,v])=>(root.style.setProperty('--'+k,v),'--'+k));
+    root.style.colorScheme=t.scheme||'light';
+    root.dataset.skin=id;
+    let s=$('themeCss');if(!s){s=document.createElement('style');s.id='themeCss';document.head.append(s)}
+    s.textContent=t.css||'';
+    this.current=id;store.set('theme',id);
+    document.dispatchEvent(new CustomEvent('themechange',{detail:{id,theme:t}}));
+  },
+  next(){
+    const ids=Object.keys(this.list);
+    if(ids.length<2)return toast('Вторая тема скоро появится');
+    this.apply(ids[(ids.indexOf(this.current)+1)%ids.length]);
+    toast('Тема: '+this.list[this.current].name);
+  }
+};
+Theme.register('classic',{name:'Жёлтая',vars:{}});
+if(!Theme.current)Theme.apply('classic');
+$('themeBtn').onclick=()=>Theme.next();
+
+/* плеер */
+const audio=new Audio();
+let tracks=[{n:'Демо: ночной вайб',d:230},{n:'Демо: свежак',d:184}],i=0,pos=0,on=false,shuffle=false,repeat=false;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+const len=()=>tracks[i].url?audio.duration||0:tracks[i].d;
+function draw(){const d=len();$('cur').textContent=fmt(pos);$('dur').textContent='/ '+fmt(d);const p=d?pos/d*100:0;$('seek').value=p;$('seek').style.setProperty('--p',p+'%')}
+function toggle(v){on=v;$('player').classList.toggle('playing',v);if(tracks[i].url){v?audio.play().catch(()=>{toggle(false);toast('Не удалось воспроизвести файл')}):audio.pause()}}
+function pick(n){audio.pause();i=(n+tracks.length)%tracks.length;pos=0;if(tracks[i].url)audio.src=tracks[i].url;$('track').textContent=tracks[i].url?tracks[i].n.slice(0,32):'';draw();toggle(on)}
+function seek(s){pos=Math.max(0,Math.min(s,len()));if(tracks[i].url)audio.currentTime=pos;draw()}
+const step=d=>pick(shuffle&&tracks.length>1?i+1+Math.floor(Math.random()*(tracks.length-1)):i+d);
+audio.ontimeupdate=()=>{pos=audio.currentTime;draw()};audio.onloadedmetadata=draw;
+const ended=()=>{if(!repeat)return step(1);seek(0);toggle(true)};audio.onended=ended;
+setInterval(()=>{if(on&&!tracks[i].url){if(++pos>=len())ended();else draw()}},1000);
+$('play').onclick=()=>toggle(!on);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('rep').onclick=e=>{repeat=!repeat;e.currentTarget.setAttribute('aria-pressed',repeat);toast(repeat?'Повтор трека включён':'Повтор трека выключен')};
+$('seek').oninput=e=>seek(e.target.value/100*len());
+$('shuf').onclick=e=>{shuffle=!shuffle;e.currentTarget.setAttribute('aria-pressed',shuffle);toast(shuffle?'Перемешивание включено':'Перемешивание выключено')};
+$('load').onclick=()=>$('files').click();
+$('files').onchange=e=>{const f=[...e.target.files];if(!f.length)return;tracks=f.map(x=>({n:x.name,url:URL.createObjectURL(x)}));on=true;pick(0);$('nMusic').textContent='Треков: '+tracks.length};
+$('nMusic').textContent='142 трека';pick(0);pos=138;draw();toggle(true);
+
+/* чат */
+let chat=store.get('chat',[['Илья','Привет всем! Есть новые треки?'],['Алекс','Залил свежак в плеер, зацени!'],['Елена','Кто-нибудь смотрел новый фильм в подборке?'],['Макс','Да, «Дюна» топ, рекомендую!']]);
+function addMsg([who,text]){const m=document.createElement('div'),a=document.createElement('span'),p=document.createElement('p'),b=document.createElement('b');m.className='msg'+(who==='Колян'||who==='Макс'?' mine':'');a.className='ava';a.textContent=who[0];b.textContent=who+': ';p.append(b,text);m.append(a,p);$('msgs').append(m);$('msgs').scrollTop=1e6}
+chat.forEach(addMsg);
+$('send').onsubmit=e=>{e.preventDefault();const t=$('text').value.trim();if(!t)return;const m=['Колян',t];chat=[...chat,m].slice(-100);store.set('chat',chat);addMsg(m);$('text').value=''};
+
+/* фильмы, папки, окна */
+function open(title,nodes){$('dTitle').textContent=title;$('dBody').replaceChildren(...nodes);$('dlg').showModal()}
+const el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+const films=[['Дюна','#e0902f'],['Бэтмен','#2f6f86'],['Интерстеллар','#d8603a'],['Киберпанк','#c92b35']];
+films.forEach(([n,c])=>{const b=el('button',n.toUpperCase());b.className='poster';b.style.setProperty('--a',c);b.onclick=()=>open(n,[el('p','Описание и видеоплеер можно подключить здесь.')]);$('posters').append(b)});
+const saved=store.get('folders',{});
+['Фильмы','Музыка','Документы','Фото','Проекты','Архив','Загрузки','Разное'].forEach(n=>{const b=el('button',n);b.prepend(el('span','📁'));b.onclick=()=>{
+  const ul=el('ul',''),inp=el('input','');inp.type='file';inp.multiple=true;
+  const list=()=>ul.replaceChildren(...(saved[n]||[]).map(x=>el('li',x)));
+  inp.onchange=()=>{saved[n]=[...(saved[n]||[]),...[...inp.files].map(f=>f.name)];store.set('folders',saved);list()};
+  list();open(n,[el('p','Добавьте файлы: в списке сохранятся их названия.'),inp,ul])};$('folders').append(b)});
+document.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>toast(b.dataset.info));
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const t=b.dataset.open;open(t,t==='Все фильмы'?films.map(f=>el('p',f[0])):[el('p',t==='Профиль'?'Колян Смд, админ и веб-разработчик.':'Тему можно менять кнопкой 🎨 в шапке.')])});
+</script>
+</body>
+</html>
